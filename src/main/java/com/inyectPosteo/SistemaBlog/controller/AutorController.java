@@ -4,10 +4,7 @@ package com.inyectPosteo.SistemaBlog.controller;
 import com.inyectPosteo.SistemaBlog.model.Autor;
 import com.inyectPosteo.SistemaBlog.model.Posteo;
 import com.inyectPosteo.SistemaBlog.service.AutorService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -23,12 +20,20 @@ public class AutorController {
 
     }
 
+    //POST cear autor
+    @PostMapping
+    public Autor crearAutor(@RequestBody Autor autor){
+        return autorService.save(autor);
+    }
+
+   //GET todos los autores
     @GetMapping
     public List<Autor> getAllAutores(){
         return autorService.findAll();
 
     }
 
+    //GET del posteo por autor
     @GetMapping("/{id}/posteos")
     public List<Posteo> getPosteosPorAutor(@PathVariable Long id){
         return autorService.getPosteoByAutorId(id);                         //llama al servicio par obtener los post por autor

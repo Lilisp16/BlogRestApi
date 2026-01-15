@@ -1,6 +1,7 @@
 package com.inyectPosteo.SistemaBlog.model;
 
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -25,7 +26,9 @@ public class Autor {
     private String email;
 
     @OneToMany(mappedBy = "autor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
     private List<Posteo> posts = new ArrayList<>();
+
 
     // cascade = CascadeType.ALL → Propaga todas las operaciones (guardar, actualizar, eliminar) de Autor a sus posts
     // orphanRemoval = true → Si un Post se quita de la lista de posts del Autor, también se elimina de la base de datos

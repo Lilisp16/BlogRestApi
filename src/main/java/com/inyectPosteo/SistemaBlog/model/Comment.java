@@ -1,6 +1,7 @@
 package com.inyectPosteo.SistemaBlog.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
@@ -23,10 +24,17 @@ public class Comment {
 
     @ManyToOne
     @JoinColumn(name = "post_id", nullable = false)
+    @JsonIgnoreProperties("comentarios")
     private Posteo post;
 
     public Comment() {
     }
+
+    @PrePersist
+    public void prePersist(){
+        this.createdAt = LocalDateTime.now();
+    }
+
 
     public Comment(Long id, String text, LocalDateTime createdAt, Posteo post) {
         this.id = id;

@@ -55,7 +55,6 @@ public class PosteoService implements IservicePosteo {
 
 
 
-
     // metodo para ENVIAR POST
     @Override
     public void save(Posteo posteo) {
